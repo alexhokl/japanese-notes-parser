@@ -130,15 +130,15 @@ func TestParseHeaderLine(t *testing.T) {
 
 func TestParseLine(t *testing.T) {
 	tests := []struct {
-		input                 string
-		cachedLevel           string
-		cachedPartOfSpeech    string
-		previousKanji         string
-		expectedEntry         *database.Entry
-		expectedLevel         string
-		expectedPartOfSpeech  string
-		expectedContinuation  string
-		expectedError         error
+		input                string
+		cachedLevel          string
+		cachedPartOfSpeech   string
+		previousKanji        string
+		expectedEntry        *database.Entry
+		expectedLevel        string
+		expectedPartOfSpeech string
+		expectedContinuation string
+		expectedError        error
 	}{
 		{
 			input:                "- 階 (かい) - floor",
