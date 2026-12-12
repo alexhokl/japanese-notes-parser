@@ -31,7 +31,7 @@ func init() {
 	flags := listPartsOfSpeechCmd.Flags()
 	flags.StringVarP(&listPartsOfSpeechOpts.database, "database", "d", "", "Database file to be read from")
 
-	listPartsOfSpeechCmd.MarkFlagRequired("database")
+	_ = listPartsOfSpeechCmd.MarkFlagRequired("database")
 }
 
 func runListPartsOfSpeech(_ *cobra.Command, _ []string) error {

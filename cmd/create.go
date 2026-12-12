@@ -38,8 +38,8 @@ func init() {
 	flags.StringVarP(&createOpts.database, "database", "d", "", "Output database file")
 	flags.BoolVar(&createOpts.overwrite, "overwrite", false, "Overwrite the database file if it exists")
 
-	createCmd.MarkFlagRequired("file")
-	createCmd.MarkFlagRequired("database")
+	_ = createCmd.MarkFlagRequired("file")
+	_ = createCmd.MarkFlagRequired("database")
 }
 
 func runCreate(_ *cobra.Command, _ []string) error {
