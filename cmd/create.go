@@ -112,7 +112,9 @@ func ParseLines(lines []string) ([]*database.Entry, error) {
 			return nil, fmt.Errorf("failed to parse line: %w", err)
 		}
 		if continuation != "" && lastEntry != nil {
-			if len(lastEntry.English) == 0 {
+			// ParseEnglish("") returns [""], so an entry with empty English
+			// holds a single empty string rather than an empty slice
+			if len(lastEntry.English) == 0 || (len(lastEntry.English) == 1 && lastEntry.English[0] == "") {
 				lastEntry.English = []string{continuation}
 			} else {
 				lastEntry.English[len(lastEntry.English)-1] = lastEntry.English[len(lastEntry.English)-1] + " " + continuation

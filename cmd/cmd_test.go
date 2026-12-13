@@ -156,6 +156,19 @@ func TestParseLines(t *testing.T) {
 			},
 		},
 		{
+			name: "continuation of entry with empty english",
+			input: []string{
+				"## N5",
+				"### Nouns",
+				"- テレビ - ",
+				"  television",
+				"  at home",
+			},
+			expected: []*database.Entry{
+				{Kana: "テレビ", English: []string{"television at home"}, Labels: []string{"N5", "Nouns"}},
+			},
+		},
+		{
 			name: "continuation without previous entry",
 			input: []string{
 				"## N5",
