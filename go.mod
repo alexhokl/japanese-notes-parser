@@ -3,7 +3,7 @@ module github.com/alexhokl/japanese-notes-parser
 go 1.27.5
 
 require (
-	github.com/alexhokl/helper v0.0.103
+	github.com/alexhokl/helper v0.0.104
 	github.com/spf13/cobra v1.9.1
 	gorm.io/driver/sqlite v1.5.6
 	gorm.io/gorm v1.25.12
